@@ -1,6 +1,8 @@
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_color.dart';
+import '../widgets/my_button.dart';
 import 'authentication.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -13,6 +15,12 @@ class OnboardingPage extends StatefulWidget {
 class _OnboardingPageState extends State<OnboardingPage> {
   PageController pageController = PageController();
   int currentPage = 0;
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
 
   void nextPage() {
     if (currentPage < 2) {
@@ -32,7 +40,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xFFFFF7EA),
       body: SafeArea(
         child: Column(
           children: [
@@ -48,27 +55,27 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 children: [
                   OnboardingSlide(
                     image: 'assets/images/mascot_pointing.png',
-                    circleColor: Color(0xFFFFC83D),
+                    circleColor: AppColor.yellow,
                     title: 'Tell a story.\nHear it ',
                     highlight: 'come alive.',
                     description: 'Bedtime stories made for your kid, read out loud, drawn and even turned into a 1 minute cartoon.',
                     chip1: buildChip(
                       'Read',
-                      Icons.menu_book_rounded,
-                      Color(0xFF3AB4FF),
-                      Color(0xFF1B8DD6),
+                      SvgPicture.asset('assets/icons/chip_book.svg'),
+                      AppColor.blue,
+                      AppColor.blueDark,
                     ),
                     chip2: buildChip(
                       'Listen',
-                      Icons.headphones_rounded,
-                      Color(0xFFFF6F61),
-                      Color(0xFFDC4E41),
+                      SvgPicture.asset('assets/icons/chip_headphones.svg'),
+                      AppColor.coral,
+                      AppColor.coralDark,
                     ),
                     chip3: buildChip(
                       'Watch',
-                      Icons.live_tv_rounded,
-                      Color(0xFF21C98A),
-                      Color(0xFF13A06B),
+                      SvgPicture.asset('assets/icons/chip_tv.svg'),
+                      AppColor.green,
+                      AppColor.greenDark,
                     ),
                   ),
                   OnboardingSlide(
@@ -79,21 +86,21 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     description: 'Turn a drawing, a favourite toy or a trip to the park into a brand new bedtime adventure.',
                     chip1: buildChip(
                       'Photo',
-                      Icons.photo_camera_rounded,
-                      Color(0xFFFF6F61),
-                      Color(0xFFDC4E41),
+                      chipIcon(Icons.photo_camera_rounded),
+                      AppColor.coral,
+                      AppColor.coralDark,
                     ),
                     chip2: buildChip(
                       'Draw',
-                      Icons.brush_rounded,
-                      Color(0xFF7B5CFF),
-                      Color(0xFF5A3EE0),
+                      chipIcon(Icons.brush_rounded),
+                      AppColor.primary,
+                      AppColor.primaryDark,
                     ),
                     chip3: buildChip(
                       'Magic',
-                      Icons.auto_awesome,
-                      Color(0xFF21C98A),
-                      Color(0xFF13A06B),
+                      chipIcon(Icons.auto_awesome),
+                      AppColor.green,
+                      AppColor.greenDark,
                     ),
                   ),
                   OnboardingSlide(
@@ -105,21 +112,21 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     description: 'Record your voice once and Tella reads every story just like you would, even when you are away.',
                     chip1: buildChip(
                       'Mom',
-                      Icons.mic_rounded,
-                      Color(0xFF3AB4FF),
-                      Color(0xFF1B8DD6),
+                      chipIcon(Icons.mic_rounded),
+                      AppColor.blue,
+                      AppColor.blueDark,
                     ),
                     chip2: buildChip(
                       'Grandpa',
-                      Icons.mic_rounded,
-                      Color(0xFFFF6F61),
-                      Color(0xFFDC4E41),
+                      chipIcon(Icons.mic_rounded),
+                      AppColor.coral,
+                      AppColor.coralDark,
                     ),
                     chip3: buildChip(
                       'Dad',
-                      Icons.mic_rounded,
-                      Color(0xFF21C98A),
-                      Color(0xFF13A06B),
+                      chipIcon(Icons.mic_rounded),
+                      AppColor.green,
+                      AppColor.greenDark,
                     ),
                   ),
                 ],
@@ -136,12 +143,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     children: [buildDot(0), buildDot(1), buildDot(2)],
                   ),
                   const SizedBox(height: 20),
-                  CustomButton(
+                  MyButton(
                     text: currentPage == 2 ? 'Get started' : 'Next',
                     icon: SvgPicture.asset('assets/icons/spark.svg'),
-                    onTap: nextPage,
+                    onPressed: nextPage,
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 4),
                   TextButton(
                     onPressed: () {
                       Navigator.push(
@@ -151,14 +158,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         ),
                       );
                     },
-                    child: const Text(
-                      'I already have an account',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF7B5CFF),
-                      ),
-                    ),
+                    child: const Text('I already have an account'),
                   ),
                 ],
               ),
@@ -177,7 +177,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       width: currentPage == index ? 22 : 8,
       height: 8,
       decoration: BoxDecoration(
-        color: currentPage == index ? Color(0xFF7B5CFF) : Color(0xFFE6D5B6),
+        color: currentPage == index ? AppColor.primary : AppColor.borderDark,
         borderRadius: BorderRadius.circular(4),
       ),
     );
@@ -185,7 +185,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
 }
 
 // colored pill like "Read", "Listen", "Watch"
-Widget buildChip(String text, IconData icon, Color color, Color shadowColor) {
+Widget chipIcon(IconData icon) => Icon(icon, color: Colors.white, size: 16);
+
+Widget buildChip(String text, Widget icon, Color color, Color shadowColor) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
     decoration: BoxDecoration(
@@ -195,7 +197,7 @@ Widget buildChip(String text, IconData icon, Color color, Color shadowColor) {
     ),
     child: Row(
       children: [
-        Icon(icon, color: Colors.white, size: 16),
+        icon,
         const SizedBox(width: 6),
         Text(
           text,
@@ -270,6 +272,8 @@ class OnboardingSlide extends StatelessWidget {
                       ),
                     ),
                   ),
+                  // the first chip sits behind the mascot
+                  Positioned(left: 24, top: 70, child: chip1),
                   Positioned(
                     left: 60,
                     top: 32,
@@ -278,7 +282,6 @@ class OnboardingSlide extends StatelessWidget {
                       child: Image.asset(image, width: 270, height: 276),
                     ),
                   ),
-                  Positioned(left: 24, top: 70, child: chip1),
                   Positioned(left: 285, top: 109, child: chip2),
                   Positioned(left: 34, top: 266, child: chip3),
                 ],
@@ -293,18 +296,13 @@ class OnboardingSlide extends StatelessWidget {
         RichText(
           textAlign: TextAlign.center,
           text: TextSpan(
-            style: const TextStyle(
-              fontFamily: 'Fredoka',
-              fontSize: 34,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF2A1F4E),
-              height: 1.1,
-            ),
+            style: Theme.of(context).textTheme.headlineLarge
+                ?.copyWith(height: 1.08),
             children: [
               TextSpan(text: title),
               TextSpan(
                 text: highlight,
-                style: const TextStyle(color: Color(0xFF7B5CFF)),
+                style: const TextStyle(color: AppColor.primary),
               ),
             ],
           ),
@@ -315,12 +313,7 @@ class OnboardingSlide extends StatelessWidget {
           child: Text(
             description,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF5F5784),
-              height: 1.4,
-            ),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.4),
           ),
         ),
       ],

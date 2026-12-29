@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'pages/onboarding.dart';
+import 'theme/app_theme.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -10,11 +11,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Tella',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        fontFamily: 'Nunito',
-        scaffoldBackgroundColor: const Color(0xFFFFF7EA),
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF7B5CFF)),
-      ),
+      theme: getApplicationThemeData(),
       home: const OnboardingPage(),
     );
   }
